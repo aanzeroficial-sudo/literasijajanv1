@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinKita - Belajar Literasi Keuangan Interaktif Anak SD</title>
+  <!-- Google Fonts for Kids (Fredoka, Nunito) & Teachers (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Vanilla CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Cute Bubbles & Decorative Shapes -->
+  <div class="decor-bubble bubble-1"></div>
+  <div class="decor-bubble bubble-2"></div>
+  <div class="decor-bubble bubble-3"></div>
+
+  <!-- Global Header & Role Toggle (Sembunyikan Secara Default untuk Entry Gateway) -->
+  <header class="global-header" id="global-web-header" style="display:none;">
+    <div class="logo-area">
+      <span class="logo-icon">🪙</span>
+      <h1 class="logo-title">FinKita</h1>
+      <span class="logo-badge">SD Edition</span>
+    </div>
+    
+    <div class="header-controls">
+      <!-- Demo student switcher -->
+      <div class="demo-select-container">
+        <label for="student-selector">Masuk Sebagai:</label>
+        <select id="student-selector" class="student-select">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+      <!-- Main Role Toggle -->
+      <div class="role-toggle-group">
+        <button id="btn-role-siswa" class="role-btn active" onclick="switchRole('siswa')">
+          <span class="btn-icon">👦</span> Siswa
+        </button>
+        <button id="btn-role-guru" class="role-btn" onclick="switchRole('guru')">
+          <span class="btn-icon">👩‍🏫</span> Portal Guru
+        </button>
+      </div>
+
+      <!-- Back to Gateway -->
+      <button class="back-gateway-btn" onclick="backToGateway()" title="Kembali ke Halaman Login">
+        🏠 Ganti Akun
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- ============================================== -->
+    <!-- SECTION 0: GATEWAY ENTRY HUB (LOGIN PORTAL)     -->
+    <!-- ============================================== -->
+    <section id="gateway-section" class="role-section active">
+      <div class="gateway-hub-container">
+        <div class="gateway-branding">
+          <span class="gateway-logo-icon">🪙</span>
+          <h2 class="gateway-title">FinKita</h2>
+          <span class="gateway-subtitle">Aplikasi Literasi Keuangan Sekolah Dasar</span>
+        </div>
+        
+        <div class="gateway-role-grid">
+          <!-- Card Siswa -->
+          <div class="gate-role-card card-kid bounce-on-hover" onclick="openStudentPicker()">
+            <div class="gate-card-visual">👦🎈</div>
+            <h3>Portal Siswa Cilik</h3>
+            <p>Mulai petualangan belajarmu! Kenal pecahan Rupiah, kuis detektif, main game kasir cilik, sortir belanjaan, dan isi celengan babimu!</p>
+            <button class="action-btn btn-yellow w-full font-bold">Mulai Belajar & Bermain! 🚀</button>
+          </div>
+
+          <!-- Card Guru -->
+          <div class="gate-role-card card-adult bounce-on-hover" onclick="enterTeacherPortal()">
+            <div class="gate-card-visual">👩‍🏫📊</div>
+            <h3>Portal Guru Monitoring</h3>
+            <p>Monitor skor kuis secara real-time, audit jurnal buku kas kelas, verifikasi foto barang belanjaan, dan unduh laporan PDF/Excel.</p>
+            <button class="action-btn btn-green w-full font-bold">Masuk Dasbor Pemantauan 📊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- SECTION 1: SISWA PORTAL (MOBILE APP SIMULATOR)  -->
+    <!-- ============================================== -->
+    <section id="siswa-section" class="role-section">
+      <div class="mobile-device-wrapper">
+        <div class="mobile-phone">
+          <!-- Smartphone Hardware Details -->
+          <div class="phone-speaker"></div>
+          <div class="phone-camera"></div>
+          
+          <!-- Smartphone Screen -->
+          <div class="phone-screen">
+            <!-- Simulated Phone Status Bar -->
+            <div class="phone-status-bar">
+              <span class="status-time" id="simulated-time">12:00</span>
+              <div class="status-icons">
+                <span>📶</span>
+                <span>🔋</span>
+              </div>
+            </div>
+
+            <!-- Mobile App Internal Header -->
+            <div class="app-header">
+              <div class="student-profile-summary" onclick="openStudentTab('profile')">
+                <span class="student-avatar" id="app-student-avatar">👦</span>
+                <div class="student-meta">
+                  <span class="student-name" id="app-student-name">Andi Wijaya</span>
+                  <span class="student-class">Kelas 3-A</span>
+                </div>
+              </div>
+              <div class="student-xp-badge">
+                <span class="xp-star">⭐</span>
+                <span class="xp-value" id="app-student-xp">750</span> <span class="xp-label">XP</span>
+              </div>
+            </div>
+
+            <!-- Mobile Screen Scrollable Content -->
+            <div class="app-body" id="app-body">
+              
+              <!-- 1. HOME VIEW (DEFAULT) -->
+              <div id="view-home" class="app-view active">
+                <div class="welcome-card">
+                  <h3>Halo, Sahabat FinKita! 👋</h3>
+                  <p>Ayo kumpulkan bintang dan lencana dengan belajar mengelola uangmu!</p>
+                </div>
+
+                <!-- Three Main Educational Modules -->
+                <h4 class="section-title">Modul Belajar Seru</h4>
+                <div class="modules-grid">
+                  <!-- Module 1: Kenal Uang -->
+                  <div class="module-card card-yellow" onclick="openModule('kenalUang')">
+                    <div class="module-icon-wrap">🪙</div>
+                    <div class="module-info">
+                      <h5>Kenal Uang</h5>
+                      <p>Ayo kenalan dengan uang koin dan kertas rupiah!</p>
+                      <div class="module-progress-bar">
+                        <div class="progress-fill fill-yellow" id="bar-progress-kenal"></div>
+                      </div>
+                    </div>
+                    <span class="arrow-go">➔</span>
+                  </div>
+
+                  <!-- Module 2: Belanja Pintar -->
+                  <div class="module-card card-orange" onclick="openModule('belanjaPintar')">
+                    <div class="module-icon-wrap">🛍️</div>
+                    <div class="module-info">
+                      <h5>Belanja Pintar</h5>
+                      <p>Belajar bedakan Kebutuhan vs Keinginan & jadi kasir!</p>
+                      <div class="module-progress-bar">
+                        <div class="progress-fill fill-orange" id="bar-progress-belanja"></div>
+                      </div>
+                    </div>
+                    <span class="arrow-go">➔</span>
+                  </div>
+
+                  <!-- Module 3: Kelola Uangku -->
+                  <div class="module-card card-green" onclick="openModule('kelolaUang')">
+                    <div class="module-icon-wrap">🐷</div>
+                    <div class="module-info">
+                      <h5>Kelola Uangku</h5>
+                      <p>Catat uang sakumu dan capai target celenganmu!</p>
+                      <div class="module-progress-bar">
+                        <div class="progress-fill fill-green" id="bar-progress-kelola"></div>
+                      </div>
+                    </div>
+                    <span class="arrow-go">➔</span>
+                  </div>
+                </div>
+
+                <!-- Extra Kid Tabs (Badges, Leaderboard) -->
+                <div class="quick-nav-pills">
+                  <button class="pill-btn btn-badges" onclick="openStudentTab('badges')">
+                    🏅 Lemari Lencana
+                  </button>
+                  <button class="pill-btn btn-ranks" onclick="openStudentTab('leaderboard')">
+                    🏆 Peringkat Kelas
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. MODULE KENAL UANG VIEW -->
+              <div id="view-kenalUang" class="app-view">
+                <div class="view-subheader yellow-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>🪙 Kenal Uang Rupiah</h4>
+                </div>
+                
+                <div class="tab-controls">
+                  <button id="tab-learn-uang" class="tab-btn active" onclick="switchSubTab('kenalUang', 'learn')">📖 Belajar Uang</button>
+                  <button id="tab-quiz-uang" class="tab-btn" onclick="switchSubTab('kenalUang', 'quiz')">🎮 Kuis Rupiah</button>
+                </div>
+
+                <!-- Sub-tab 1: Belajar -->
+                <div id="subview-kenalUang-learn" class="sub-view active">
+                  <p class="instruction-text">Ketuk kartu uang untuk melihat info detail dan mendengar suaranya!</p>
+                  
+                  <div class="money-cards-container">
+                    <!-- Kertas Rupiah Grid -->
+                    <h5 class="money-group-title">💵 Uang Kertas Rupiah</h5>
+                    <div class="money-grid" id="paper-money-grid">
+                      <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Koin Rupiah Grid -->
+                    <h5 class="money-group-title">🪙 Uang Logam (Koin)</h5>
+                    <div class="money-grid" id="coin-money-grid">
+                      <!-- Populated by JS -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-tab 2: Kuis -->
+                <div id="subview-kenalUang-quiz" class="sub-view">
+                  <div id="quiz-start-screen" class="quiz-container text-center">
+                    <div class="quiz-badge-preview">🏆</div>
+                    <h3>Kuis Detektif Rupiah!</h3>
+                    <p>Uji kemampuanmu mengenali uang rupiah dan dapatkan 100 XP serta lencana khusus!</p>
+                    <button class="action-btn btn-yellow large-btn bounce-on-hover" onclick="startQuiz()">Mulai Kuis! 🚀</button>
+                  </div>
+
+                  <div id="quiz-active-screen" class="quiz-container" style="display:none;">
+                    <div class="quiz-header">
+                      <span id="quiz-question-number" class="quiz-step">Soal 1 dari 5</span>
+                      <div class="quiz-timer"><span id="quiz-timer-count">15</span>s</div>
+                    </div>
+                    <div class="progress-bar-small">
+                      <div class="progress-bar-small-fill" id="quiz-progress-bar-fill" style="width: 20%;"></div>
+                    </div>
+                    <div id="quiz-question-box" class="quiz-question">
+                      <!-- Question text goes here -->
+                    </div>
+                    <div id="quiz-options-box" class="quiz-options-grid">
+                      <!-- Options buttons -->
+                    </div>
+                  </div>
+
+                  <div id="quiz-result-screen" class="quiz-container text-center" style="display:none;">
+                    <div class="quiz-result-emoji" id="quiz-result-emoji">🎉</div>
+                    <h3 id="quiz-result-title">Hebat Sekali!</h3>
+                    <p id="quiz-result-text">Kamu mendapatkan nilai 100/100!</p>
+                    <div class="xp-gain-box">
+                      <span class="xp-gain-value" id="quiz-xp-gain">+100 XP</span>
+                    </div>
+                    <div id="quiz-badge-reward" class="badge-reward-showcase" style="display:none;">
+                      <div class="badge-reward-icon">🎖️</div>
+                      <span class="badge-reward-name">Detektif Rupiah</span>
+                    </div>
+                    <button class="action-btn btn-yellow bounce-on-hover" onclick="resetQuiz()">Ulangi Kuis 🔄</button>
+                    <button class="action-btn btn-gray" onclick="goHome()">Kembali ke Menu 🏠</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. MODULE BELANJA PINTAR VIEW -->
+              <div id="view-belanjaPintar" class="app-view">
+                <div class="view-subheader orange-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>🛍️ Belanja Pintar</h4>
+                </div>
+
+                <div class="tab-controls scrollable-tabs">
+                  <button id="tab-sort-belanja" class="tab-btn active" onclick="switchSubTab('belanjaPintar', 'sort')">🍎 Sortir Kebutuhan</button>
+                  <button id="tab-checkout-belanja" class="tab-btn" onclick="switchSubTab('belanjaPintar', 'checkout')">🧮 Kasir Cilik</button>
+                  <button id="tab-wishlist-belanja" class="tab-btn" onclick="switchSubTab('belanjaPintar', 'wishlist')">📸 Keinginanku</button>
+                </div>
+
+                <!-- Sub-tab 1: Sortir Game -->
+                <div id="subview-belanjaPintar-sort" class="sub-view active">
+                  <p class="instruction-text">Geser atau ketuk barang untuk memasukkannya ke keranjang yang benar!</p>
+                  
+                  <div class="sorting-game-board">
+                    <!-- Target Item to Sort -->
+                    <div class="item-to-sort-container">
+                      <div id="sorting-item-card" class="sorting-item-card">
+                        <span class="sorting-item-emoji" id="sorting-emoji">📚</span>
+                        <h4 class="sorting-item-name" id="sorting-name">Buku Pelajaran</h4>
+                        <span class="sorting-item-desc" id="sorting-desc">Dipakai untuk belajar sekolah</span>
+                      </div>
+                    </div>
+
+                    <!-- Containers / Baskets -->
+                    <div class="sorting-baskets-grid">
+                      <div class="basket basket-kebutuhan" onclick="submitSort('kebutuhan')">
+                        <div class="basket-icon">🎒</div>
+                        <span class="basket-title">Kebutuhan</span>
+                        <span class="basket-sub">Harus ada untuk hidup/sekolah</span>
+                        <div class="basket-score" id="basket-kebutuhan-score">0 Barang</div>
+                      </div>
+
+                      <div class="basket basket-keinginan" onclick="submitSort('keinginan')">
+                        <div class="basket-icon">🧸</div>
+                        <span class="basket-title">Keinginan</span>
+                        <span class="basket-sub">Boleh ditunda, hanya untuk hiburan</span>
+                        <div class="basket-score" id="basket-keinginan-score">0 Barang</div>
+                      </div>
+                    </div>
+
+                    <div id="sorting-game-results" class="sorting-results-card" style="display:none;">
+                      <h3>Permainan Selesai! 🎉</h3>
+                      <p>Kamu hebat dalam membedakan Kebutuhan dan Keinginan!</p>
+                      <div class="xp-gain-box"><span class="xp-gain-value">+80 XP</span></div>
+                      <button class="action-btn btn-orange" onclick="resetSortingGame()">Main Lagi 🔄</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-tab 2: Kasir Cilik -->
+                <div id="subview-belanjaPintar-checkout" class="sub-view">
+                  <div id="cashier-intro-screen" class="cashier-container text-center">
+                    <div class="cashier-visual">🛒</div>
+                    <h3>Game Kasir Cilik!</h3>
+                    <p>Kamu akan bertugas menjadi kasir pintar. Hitung harga barang, pilih uang pembayaran, dan hitung kembalian dengan benar!</p>
+                    <button class="action-btn btn-orange large-btn bounce-on-hover" onclick="startCashierGame()">Mulai Kasir Cilik 🛒</button>
+                  </div>
+
+                  <div id="cashier-active-screen" class="cashier-container" style="display:none;">
+                    <div class="cashier-bill-board">
+                      <h5>📋 Daftar Belanjaan</h5>
+                      <div class="cashier-items-list" id="cashier-items-list">
+                        <!-- Populated by JS -->
+                      </div>
+                      <div class="cashier-total-row">
+                        <span>Total Belanja:</span>
+                        <strong id="cashier-total-price">Rp0</strong>
+                      </div>
+                    </div>
+
+                    <!-- Payment Simulation Area -->
+                    <div class="cashier-payment-area">
+                      <p class="instruction-text">1. Pembeli membayar dengan uang:</p>
+                      <div class="cashier-buyer-money" id="cashier-buyer-money">
+                        <!-- Buyer's cash will be displayed here -->
+                      </div>
+
+                      <p class="instruction-text">2. Berapa uang kembalian yang harus kamu berikan?</p>
+                      <div class="cashier-input-group">
+                        <span class="input-rp-prefix">Rp</span>
+                        <input type="number" id="cashier-change-input" placeholder="Masukkan kembalian..." class="cashier-input">
+                        <button class="action-btn btn-orange" onclick="checkCashierAnswer()">Bayar & Selesai! ✔</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="cashier-result-screen" class="cashier-container text-center" style="display:none;">
+                    <div class="quiz-result-emoji" id="cashier-result-emoji">🎉</div>
+                    <h3 id="cashier-result-title">Jawaban Benar!</h3>
+                    <p id="cashier-result-text">Hebat! Kamu mengembalikan uang dengan sangat tepat!</p>
+                    <div class="xp-gain-box">
+                      <span class="xp-gain-value" id="cashier-xp-gain">+100 XP</span>
+                    </div>
+                    <button class="action-btn btn-orange" onclick="startCashierGame()">Skenario Baru 🛒</button>
+                    <button class="action-btn btn-gray" onclick="goHome()">Menu Utama 🏠</button>
+                  </div>
+                </div>
+
+                <!-- Sub-tab 3: Upload Foto (Keinginanku) -->
+                <div id="subview-belanjaPintar-wishlist" class="sub-view">
+                  <div class="wishlist-container">
+                    <p class="instruction-text">Foto barang yang kamu inginkan di sekitarmu, tentukan harga, dan simpan agar disetujui Guru!</p>
+                    
+                    <!-- Upload form -->
+                    <form id="wishlist-upload-form" class="wishlist-form" onsubmit="handleWishlistUpload(event)">
+                      <div class="form-group-image">
+                        <div class="image-preview-box" id="image-preview-box" onclick="triggerFileInput()">
+                          <span class="preview-placeholder-icon">📸</span>
+                          <span class="preview-placeholder-text">Ketuk untuk Ambil Foto / Upload</span>
+                          <img id="upload-image-element" class="preview-img" style="display:none;" alt="Preview Barang">
+                        </div>
+                        <input type="file" id="wishlist-file-input" accept="image/*" style="display:none;" onchange="previewUploadedFile(event)">
+                      </div>
+
+                      <!-- Preset images for quick simulation if no camera/file -->
+                      <div class="preset-gallery-wrapper">
+                        <span>Atau pilih barang instan yang lucu ini:</span>
+                        <div class="preset-gallery" id="preset-gallery">
+                          <!-- Populated by JS with available project images or mock emojis -->
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="wishlist-item-name">Nama Barang</label>
+                        <input type="text" id="wishlist-item-name" placeholder="Contoh: Buku Gambar Princess" required>
+                      </div>
+
+                      <div class="form-group-row">
+                        <div class="form-group">
+                          <label for="wishlist-item-price">Harga Barang (Rp)</label>
+                          <input type="number" id="wishlist-item-price" placeholder="Contoh: 15000" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="wishlist-item-cat">Apakah Ini Kebutuhan?</label>
+                          <select id="wishlist-item-cat">
+                            <option value="kebutuhan">🎒 Kebutuhan Sekolah/Hidup</option>
+                            <option value="keinginan" selected>🧸 Keinginan (Hanya Mainan/Hiburan)</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <button type="submit" class="action-btn btn-orange w-full bounce-on-hover">💾 Simpan ke Buku Keinginan</button>
+                    </form>
+
+                    <!-- Student uploaded wishes list -->
+                    <h5 class="wishlist-list-title">📋 Buku Keinginanku saat Ini:</h5>
+                    <div class="wishlist-grid" id="student-wishlist-grid">
+                      <!-- Populated by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. MODULE KELOLA UANGKU VIEW -->
+              <div id="view-kelolaUang" class="app-view">
+                <div class="view-subheader green-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>🐷 Kelola Uangku</h4>
+                </div>
+
+                <div class="tab-controls">
+                  <button id="tab-saving-kelola" class="tab-btn active" onclick="switchSubTab('kelolaUang', 'saving')">🐷 Celengan</button>
+                  <button id="tab-ledger-kelola" class="tab-btn" onclick="switchSubTab('kelolaUang', 'ledger')">📓 Jurnal Kas</button>
+                </div>
+
+                <!-- Sub-tab 1: Savings Goal -->
+                <div id="subview-kelolaUang-saving" class="sub-view active">
+                  <div class="savings-container">
+                    
+                    <div id="saving-empty-state" class="text-center" style="display:none;">
+                      <div class="piggy-visual bg-empty">🪙</div>
+                      <h3>Belum Ada Target Menabung</h3>
+                      <p>Ayo tentukan barang yang ingin kamu beli dengan menabung!</p>
+                      <button class="action-btn btn-green" onclick="showAddGoalModal()">🎯 Buat Target Baru</button>
+                    </div>
+
+                    <div id="saving-active-state" style="display:none;">
+                      <div class="piggy-visual-box">
+                        <div class="piggy-coins-animation" id="piggy-coins"></div>
+                        <div class="piggy-icon-interactive" id="piggy-pig" onclick="feedPiggy()">🐷</div>
+                        <p class="piggy-tip">Ketuk Babi Celengan untuk menabung Rp5.000!</p>
+                      </div>
+
+                      <div class="saving-card">
+                        <h4 id="saving-title-label">Target: Tas Sekolah Baru</h4>
+                        <div class="saving-progress-text">
+                          <span id="saving-current-label">Rp95.000</span>
+                          <span>dari</span>
+                          <strong id="saving-target-label">Rp120.000</strong>
+                        </div>
+                        <div class="saving-progress-bar-wrap">
+                          <div class="saving-progress-fill" id="saving-progress-fill-element" style="width: 79%;"></div>
+                        </div>
+                        <span class="saving-percentage" id="saving-percentage-label">79% Terkumpul</span>
+                      </div>
+
+                      <div class="saving-actions">
+                        <button class="action-btn btn-green btn-flex bounce-on-hover" onclick="showAddSavingModal()">
+                          ➕ Tambah Tabungan
+                        </button>
+                        <button class="action-btn btn-red-outline btn-flex" onclick="cancelSavingsGoal()">
+                          ❌ Ganti Target
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sub-tab 2: Jurnal Uang Saku / Ledger -->
+                <div id="subview-kelolaUang-ledger" class="sub-view">
+                  <div class="ledger-container">
+                    <!-- Balance Summary Card -->
+                    <div class="ledger-balance-card">
+                      <span>Total Uang Sakuku Saat Ini:</span>
+                      <h2 id="ledger-balance-total">Rp50.000</h2>
+                      <div class="ledger-summary-row">
+                        <span class="sum-in">Pemasukan: <strong id="ledger-total-income">Rp80.000</strong></span>
+                        <span class="sum-out">Pengeluaran: <strong id="ledger-total-expense">Rp30.000</strong></span>
+                      </div>
+                    </div>
+
+                    <!-- Input Transaction Button -->
+                    <button class="action-btn btn-green w-full bounce-on-hover" onclick="showAddTransactionModal()">
+                      📝 Tambah Catatan (Uang Masuk / Keluar)
+                    </button>
+
+                    <!-- Transaction List -->
+                    <h5 class="ledger-title-list">📓 Catatan Uang Sakuku</h5>
+                    <div class="ledger-transactions-list" id="student-ledger-list">
+                      <!-- Populated by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. STUDENT BADGE ROOM VIEW -->
+              <div id="view-badges" class="app-view">
+                <div class="view-subheader yellow-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>🏅 Lemari Lencana</h4>
+                </div>
+
+                <div class="badges-shelf-container">
+                  <p class="instruction-text">Selesaikan misi belajar untuk mendapatkan semua lencana berkilau ini!</p>
+                  
+                  <div class="badges-shelf-grid" id="badges-shelf-grid">
+                    <!-- Populated by JS with dynamic unlocked / locked states -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. STUDENT LEADERBOARD VIEW -->
+              <div id="view-leaderboard" class="app-view">
+                <div class="view-subheader green-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>🏆 Peringkat Kelas</h4>
+                </div>
+
+                <div class="leaderboard-podium" id="leaderboard-podium">
+                  <!-- Custom Podium for Top 3, Populated by JS -->
+                </div>
+
+                <div class="leaderboard-list-container">
+                  <div class="leaderboard-list-header">
+                    <span>Peringkat</span>
+                    <span>Siswa</span>
+                    <span>Total XP</span>
+                  </div>
+                  <div class="leaderboard-list-body" id="leaderboard-list-body">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7. STUDENT PROFILE / ACCOUNT SETTINGS -->
+              <div id="view-profile" class="app-view">
+                <div class="view-subheader yellow-theme">
+                  <button class="back-btn" onclick="goHome()">◀</button>
+                  <h4>👦 Profilku</h4>
+                </div>
+
+                <div class="profile-card text-center">
+                  <div class="profile-avatar-large" id="profile-avatar-large">👦</div>
+                  <h3 id="profile-name">Andi Wijaya</h3>
+                  <span class="profile-level">Detektif Cilik Keuangan</span>
+                  
+                  <div class="profile-stats-grid">
+                    <div class="pstat-item">
+                      <span class="pstat-val" id="profile-xp-val">750</span>
+                      <span class="pstat-lbl">XP Bintang</span>
+                    </div>
+                    <div class="pstat-item">
+                      <span class="pstat-val" id="profile-badges-val">4</span>
+                      <span class="pstat-lbl">Lencana</span>
+                    </div>
+                    <div class="pstat-item">
+                      <span class="pstat-val" id="profile-saving-val">Rp95.000</span>
+                      <span class="pstat-lbl">Uang Ditabung</span>
+                    </div>
+                  </div>
+
+                  <div class="profile-level-progress">
+                    <div class="lvl-label">Ke Level Berikutnya (1000 XP)</div>
+                    <div class="lvl-progress-bar">
+                      <div class="lvl-progress-fill" id="profile-level-fill" style="width: 75%;"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="logout-profile-btn" onclick="switchRole('guru')">
+                    Beralih ke Portal Guru 👩‍🏫
+                  </div>
+                </div>
+              </div>
+
+            </div> <!-- /app-body -->
+          </div> <!-- /phone-screen -->
+        </div> <!-- /mobile-phone -->
+      </div> <!-- /mobile-device-wrapper -->
+    </section>
+
+    <!-- ============================================== -->
+    <!-- SECTION 2: GURU PORTAL (DASHBOARD WIDESCREEN)   -->
+    <!-- ============================================== -->
+    <section id="guru-section" class="role-section">
+      <div class="guru-portal-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="guru-sidebar">
+          <div class="guru-profile-info">
+            <span class="guru-avatar">👩‍🏫</span>
+            <div class="guru-meta">
+              <h5>Bu Kartini, S.Pd.</h5>
+              <span>Wali Kelas 3-A</span>
+            </div>
+          </div>
+          
+          <nav class="guru-nav">
+            <button class="guru-nav-btn active" onclick="switchGuruTab('overview')">
+              <span class="nav-ico">📊</span> Ikhtisar Kelas
+            </button>
+            <button class="guru-nav-btn" onclick="switchGuruTab('students')">
+              <span class="nav-ico">👦</span> Progres Belajar Siswa
+            </button>
+            <button class="guru-nav-btn" onclick="switchGuruTab('gallery')">
+              <span class="nav-ico">📸</span> Review Foto Barang
+            </button>
+            <button class="guru-nav-btn" onclick="switchGuruTab('analytics')">
+              <span class="nav-ico">💸</span> Laporan & Analisis Kas
+            </button>
+            <button class="guru-nav-btn" onclick="switchGuruTab('export')">
+              <span class="nav-ico">📥</span> Cetak Laporan & Ekspor
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="guru-content">
+          
+          <!-- TAB 1: OVERVIEW -->
+          <div id="guru-tab-overview" class="guru-tab-view active">
+            <div class="content-header">
+              <h2>Dashboard Monitoring Kelas 3-A</h2>
+              <p>Pantau perkembangan literasi keuangan dan kuis siswa secara real-time.</p>
+            </div>
+
+            <!-- Key Statistic Cards -->
+            <div class="stats-cards-grid">
+              <div class="gstat-card border-blue">
+                <div class="gstat-icon bg-blue">⭐</div>
+                <div class="gstat-meta">
+                  <span class="gstat-label">Total XP Kelas</span>
+                  <h3 class="gstat-value" id="gstat-total-xp">3,100 XP</h3>
+                </div>
+              </div>
+
+              <div class="gstat-card border-green">
+                <div class="gstat-icon bg-green">🎯</div>
+                <div class="gstat-meta">
+                  <span class="gstat-label">Rerata Kuis Rupiah</span>
+                  <h3 class="gstat-value" id="gstat-avg-quiz">86% / 100</h3>
+                </div>
+              </div>
+
+              <div class="gstat-card border-yellow">
+                <div class="gstat-icon bg-yellow">🐷</div>
+                <div class="gstat-meta">
+                  <span class="gstat-label">Tabungan Terkumpul</span>
+                  <h3 class="gstat-value" id="gstat-total-savings">Rp199.000</h3>
+                </div>
+              </div>
+
+              <div class="gstat-card border-purple">
+                <div class="gstat-icon bg-purple">📈</div>
+                <div class="gstat-meta">
+                  <span class="gstat-label">Penyelesaian Modul</span>
+                  <h3 class="gstat-value" id="gstat-completion-rate">68%</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Graphs & Activity Log split view -->
+            <div class="overview-analytics-grid">
+              <!-- Charts Section -->
+              <div class="analytics-charts-box">
+                <h4>📊 Visualisasi Perkembangan Kelas</h4>
+                <div class="charts-container">
+                  <!-- Interactive SVG Chart 1: Quiz Scores -->
+                  <div class="chart-wrapper">
+                    <h5>Rata-rata Skor Kuis per Modul</h5>
+                    <div id="svg-chart-bar" class="chart-svg-container">
+                      <!-- Drawn by JS -->
+                    </div>
+                  </div>
+
+                  <!-- Interactive SVG Chart 2: Savings Progress -->
+                  <div class="chart-wrapper">
+                    <h5>Tren Akumulasi Celengan Kelas (Rupiah)</h5>
+                    <div id="svg-chart-line" class="chart-svg-container">
+                      <!-- Drawn by JS -->
+                    </div>
+                  </div>
+
+                  <!-- Interactive SVG Chart 3: Expense Categories -->
+                  <div class="chart-wrapper">
+                    <h5>Rasio Pengeluaran Jajan Kelas</h5>
+                    <div id="svg-chart-donut" class="chart-svg-container">
+                      <!-- Drawn by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Activity Feed -->
+              <div class="activity-feed-box">
+                <div class="feed-header">
+                  <h4>⚡ Umpan Aktivitas Siswa (Real-Time)</h4>
+                  <span class="live-indicator">LIVE</span>
+                </div>
+                <div class="feed-list" id="guru-activity-feed-list">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: STUDENTS PROGRESS -->
+          <div id="guru-tab-students" class="guru-tab-view">
+            <div class="content-header">
+              <h2>Daftar Perkembangan Akademik Siswa</h2>
+              <p>Lihat detail poin, persentase penyelesaian modul, dan lencana yang diperoleh masing-masing siswa.</p>
+            </div>
+
+            <!-- Students Filter & List -->
+            <div class="table-container">
+              <div class="table-actions">
+                <input type="text" id="student-search-input" placeholder="Cari siswa berdasarkan nama..." class="search-input" oninput="filterStudentsTable()">
+                <div class="table-legend">
+                  <span class="legend-dot dot-kenal">Kenal Uang</span>
+                  <span class="legend-dot dot-belanja">Belanja Pintar</span>
+                  <span class="legend-dot dot-kelola">Kelola Uangku</span>
+                </div>
+              </div>
+
+              <div class="responsive-table-wrap">
+                <table class="guru-data-table" id="guru-students-table">
+                  <thead>
+                    <tr>
+                      <th>Siswa</th>
+                      <th>Total XP</th>
+                      <th>Progres Modul Belajar (%)</th>
+                      <th>Nilai Kuis Terakhir</th>
+                      <th>Kembalian Kasir Benar?</th>
+                      <th>Lencana Unlocked</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="guru-students-table-body">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: UPLOAD VERIFICATION (PHOTO GALLERY) -->
+          <div id="guru-tab-gallery" class="guru-tab-view">
+            <div class="content-header">
+              <h2>Persetujuan Unggahan Foto & Rencana Belanja</h2>
+              <p>Evaluasi foto barang kebutuhan atau keinginan yang difoto langsung oleh siswa. Berikan persetujuan untuk memberi reward XP!</p>
+            </div>
+
+            <div class="gallery-filters">
+              <button class="filter-btn active" id="btn-gallery-all" onclick="filterGallery('all')">Semua Foto (0)</button>
+              <button class="filter-btn" id="btn-gallery-pending" onclick="filterGallery('Pending')">Perlu Review (0)</button>
+              <button class="filter-btn" id="btn-gallery-approved" onclick="filterGallery('Disetujui')">Sudah Disetujui (0)</button>
+            </div>
+
+            <div class="guru-photo-gallery" id="guru-gallery-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- TAB 4: FINANCIAL ANALYTICS & LEDGER -->
+          <div id="guru-tab-analytics" class="guru-tab-view">
+            <div class="content-header">
+              <h2>Laporan Pengelolaan Uang Saku & Tabungan</h2>
+              <p>Analisis jurnal keuangan siswa, nominal tabungan celengan babi harian, dan rasio belanja bijak mereka.</p>
+            </div>
+
+            <div class="analytics-split-layout">
+              <!-- Tabungan tracking table -->
+              <div class="analytics-card card-full">
+                <h4>🎯 Monitoring Target & Status Menabung Siswa</h4>
+                <div class="responsive-table-wrap">
+                  <table class="guru-data-table">
+                    <thead>
+                      <tr>
+                        <th>Siswa</th>
+                        <th>Target Barang</th>
+                        <th>Nominal Goal (Rp)</th>
+                        <th>Terkumpul (Rp)</th>
+                        <th>Kemajuan (%)</th>
+                        <th>Status Goal</th>
+                      </tr>
+                    </thead>
+                    <tbody id="guru-savings-table-body">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- General transaction log -->
+              <div class="analytics-card card-full">
+                <h4>📓 Buku Kas Konsolidasi Kelas</h4>
+                <p class="table-subtitle">Daftar transaksi jurnal saku anak-anak untuk mengevaluasi jenis pengeluaran jajan mereka.</p>
+                <div class="responsive-table-wrap">
+                  <table class="guru-data-table">
+                    <thead>
+                      <tr>
+                        <th>Siswa</th>
+                        <th>Tanggal</th>
+                        <th>Tipe</th>
+                        <th>Jumlah (Rp)</th>
+                        <th>Kategori</th>
+                        <th>Keterangan Transaksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="guru-transactions-table-body">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: EXPORT & REPORTS -->
+          <div id="guru-tab-export" class="guru-tab-view">
+            <div class="content-header">
+              <h2>Ekspor Laporan Rapor Keuangan & Data Kelas</h2>
+              <p>Unduh seluruh data pembelajaran siswa untuk keperluan pelaporan wali murid atau administrasi sekolah.</p>
+            </div>
+
+            <div class="export-options-grid">
+              <!-- Excel Card -->
+              <div class="export-option-card">
+                <div class="export-ico bg-green-light">📊</div>
+                <h3>Laporan Rapor Excel (.CSV)</h3>
+                <p>Ekspor lembar data lengkap berisi profil siswa, total XP, nilai kuis tebak uang, status kelulusan modul kasir cilik, target tabungan, dan persentase keberhasilan menabung.</p>
+                <button class="action-btn btn-green bounce-on-hover font-bold w-full" onclick="exportDataExcel()">
+                  💾 Ekspor Laporan Excel
+                </button>
+              </div>
+
+              <!-- PDF Card -->
+              <div class="export-option-card">
+                <div class="export-ico bg-blue-light">📄</div>
+                <h3>Laporan PDF Rapor Cetak</h3>
+                <p>Cetak rekapitulasi nilai kuis, kemajuan belajar siswa kelas, foto keinginan yang sudah disetujui, dan ringkasan tabungan ke dalam format dokumen PDF akademis yang rapi dan siap cetak.</p>
+                <button class="action-btn btn-blue bounce-on-hover font-bold w-full" onclick="exportDataPDF()">
+                  🖨️ Cetak / Ekspor PDF Rapor
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- /guru-content -->
+      </div> <!-- /guru-portal-container -->
+    </section>
+
+  </main>
+
+  <!-- ============================================== -->
+  <!-- MODALS & DIALOGS (SHARED)                      -->
+  <!-- ============================================== -->
+  
+  <!-- Canvas Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. Add Savings Goal Modal -->
+  <div id="modal-add-goal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header header-green">
+        <h3>🎯 Tentukan Target Tabungan Baru</h3>
+        <span class="close-modal" onclick="closeAllModals()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="goal-title-input">Nama Barang yang Ingin Dibeli</label>
+          <input type="text" id="goal-title-input" placeholder="Contoh: Sepeda Lipat Baru, Buku Cerita">
+        </div>
+        <div class="form-group">
+          <label for="goal-target-input">Harga Barang (Rp)</label>
+          <input type="number" id="goal-target-input" placeholder="Contoh: 100000">
+        </div>
+        <div class="form-group">
+          <label for="goal-initial-input">Uang Tabungan Awal di Celengan (Rp)</label>
+          <input type="number" id="goal-initial-input" value="0">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-gray" onclick="closeAllModals()">Batal</button>
+        <button class="action-btn btn-green" onclick="submitNewSavingsGoal()">💾 Mulai Menabung!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add Saving Transaction Modal (Celengan) -->
+  <div id="modal-add-saving" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header header-green">
+        <h3>🐷 Masukkan Uang ke Celengan</h3>
+        <span class="close-modal" onclick="closeAllModals()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="saving-amount-input">Jumlah Uang (Rp)</label>
+          <input type="number" id="saving-amount-input" placeholder="Contoh: 5000, 10000">
+        </div>
+        <div class="form-group">
+          <label for="saving-source-select">Dari Mana Uang Ini Didapat?</label>
+          <select id="saving-source-select">
+            <option value="Uang Saku">Sisa Uang Saku Harian 💸</option>
+            <option value="Hadiah">Hadiah / Upah Membantu Ibu 🎁</option>
+            <option value="Lainnya">Lainnya ⭐</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-gray" onclick="closeAllModals()">Batal</button>
+        <button class="action-btn btn-green" onclick="submitAddSaving()">💾 Masukkan ke Celengan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add General Transaction Modal (Ledger) -->
+  <div id="modal-add-transaction" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header header-green">
+        <h3>📓 Catat Uang Harian Baru</h3>
+        <span class="close-modal" onclick="closeAllModals()">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tipe Transaksi</label>
+          <div class="radio-toggle-group">
+            <button type="button" id="btn-tx-type-income" class="toggle-btn active" onclick="switchTxType('income')">💸 Uang Masuk (Pemasukan)</button>
+            <button type="button" id="btn-tx-type-expense" class="toggle-btn" onclick="switchTxType('expense')">🛍️ Uang Keluar (Pengeluaran)</button>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="tx-amount-input">Jumlah Uang (Rp)</label>
+          <input type="number" id="tx-amount-input" placeholder="Contoh: 10000, 15000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-desc-input">Keterangan / Deskripsi</label>
+          <input type="text" id="tx-desc-input" placeholder="Contoh: Uang Saku Ayah, Beli Roti Cokelat" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-cat-select">Kategori Khas</label>
+          <select id="tx-cat-select">
+            <!-- Populated by JS based on income/expense -->
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-gray" onclick="closeAllModals()">Batal</button>
+        <button class="action-btn btn-green" onclick="submitNewTransaction()">💾 Catat Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Dynamic Badge Unlocked Modal Popup (Celebration!) -->
+  <div id="modal-badge-unlocked" class="modal-overlay">
+    <div class="badge-award-card scale-in">
+      <div class="badge-award-light-rays"></div>
+      <div class="badge-award-icon-large" id="award-badge-icon">🏅</div>
+      <span class="badge-award-super">LENCANA DIBUKA! 🎉</span>
+      <h2 class="badge-award-title" id="award-badge-title">Detektif Rupiah</h2>
+      <p class="badge-award-desc" id="award-badge-desc">Kamu berhasil mendapatkan nilai sempurna 100 di Kuis Kenal Uang!</p>
+      <div class="badge-award-xp-bonus">+150 XP Bonus!</div>
+      <button class="action-btn btn-yellow large-btn w-full font-bold bounce-on-hover" onclick="closeBadgeModalCelebration()">Terima kasih! Hore! 🤩</button>
+    </div>
+  </div>
+
+  <!-- 5. Student Profile Picker Modal (Halaman Login Sebagai Siswa) -->
+  <div id="modal-student-picker" class="modal-overlay">
+    <div class="modal-card modal-picker-card">
+      <div class="modal-header header-orange">
+        <h3>👦 Pilih Akun Belajar Siswa</h3>
+        <span class="close-modal" onclick="closeStudentPicker()">×</span>
+      </div>
+      <div class="modal-body">
+        <p class="picker-instruction text-center" style="font-size:11px; margin-bottom:12px; color:#475569; font-weight:600;">
+          Ketuk namamu untuk mulai belajar dan mencatat saku celengan!
+        </p>
+        
+        <!-- Grid of students -->
+        <div class="student-picker-grid" id="student-picker-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="picker-divider"></div>
+
+        <!-- Add student form -->
+        <div class="register-student-box">
+          <h5>➕ Buat Akun Siswa Baru</h5>
+          <div class="form-group-row">
+            <input type="text" id="reg-student-name" placeholder="Nama siswa baru..." class="reg-input" style="padding:8px 10px; border-radius:10px; border:1.5px solid var(--color-text-dark); font-size:11px; outline:none; font-weight:700;">
+            <select id="reg-student-avatar" class="reg-select" style="padding:8px 10px; border-radius:10px; border:1.5px solid var(--color-text-dark); font-size:11px; outline:none; font-weight:700;">
+              <option value="👦">👦 Siswa</option>
+              <option value="👧">👧 Siswi</option>
+              <option value="🦄">🦄 Unicorn</option>
+              <option value="🦖">🦖 Dino</option>
+              <option value="🦊">🦊 Rubah</option>
+            </select>
+          </div>
+          <button class="action-btn btn-orange w-full" style="margin-top:8px;" onclick="registerNewStudent()">💾 Daftarkan & Masuk!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- PRINT-ONLY REPORT TEMPLATE (HIDDEN FOR SCREEN) -->
+  <!-- ============================================== -->
+  <div id="print-report-container" class="print-only">
+    <!-- Header Rapor -->
+    <div class="print-header">
+      <div class="print-logo">🪙 FinKita</div>
+      <div class="print-title">
+        <h2>Rapor Monitoring Literasi Keuangan Kelas</h2>
+        <h4>SD Negeri Nusantara I - Kelas 3-A - Semester Genap</h4>
+      </div>
+    </div>
+    
+    <div class="print-meta-grid">
+      <div><strong>Nama Kelas:</strong> Kelas 3-A</div>
+      <div><strong>Wali Kelas:</strong> Bu Kartini, S.Pd.</div>
+      <div><strong>Tanggal Laporan:</strong> <span class="print-current-date">30 Mei 2026</span></div>
+      <div><strong>Total Siswa:</strong> <span class="print-total-students">6 Siswa</span></div>
+    </div>
+
+    <hr class="print-divider">
+
+    <h3>1. Ringkasan Statistik Kelas</h3>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>Parameter Kelas</th>
+          <th>Capaian Kelas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Total Akumulasi Poin Aktivitas (XP)</td>
+          <td id="print-val-total-xp">3100 XP</td>
+        </tr>
+        <tr>
+          <td>Rata-rata Nilai Kuis Kenal Uang</td>
+          <td id="print-val-avg-quiz">86% / 100</td>
+        </tr>
+        <tr>
+          <td>Total Akumulasi Tabungan Celengan</td>
+          <td id="print-val-total-savings">Rp199.000</td>
+        </tr>
+        <tr>
+          <td>Rata-rata Persentase Penyelesaian Modul Belajar</td>
+          <td id="print-val-completion">68%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="print-page-break"></div>
+
+    <h3>2. Tabel Progres Belajar Siswa Terperinci</h3>
+    <table class="print-table print-table-striped" id="print-students-table">
+      <thead>
+        <tr>
+          <th>Nama Siswa</th>
+          <th>Total XP</th>
+          <th>Modul 1 (%)</th>
+          <th>Modul 2 (%)</th>
+          <th>Modul 3 (%)</th>
+          <th>Skor Kuis</th>
+          <th>Celengan (Rp)</th>
+          <th>Target Tabungan</th>
+        </tr>
+      </thead>
+      <tbody id="print-students-table-body">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+
+    <div class="print-page-break"></div>
+
+    <h3>3. Daftar Unggahan & Rencana Belanja yang Diverifikasi</h3>
+    <table class="print-table print-table-striped" id="print-uploads-table">
+      <thead>
+        <tr>
+          <th>Nama Siswa</th>
+          <th>Nama Barang Keinginan</th>
+          <th>Nominal Harga (Rp)</th>
+          <th>Klasifikasi Anak</th>
+          <th>Tanggal Unggah</th>
+          <th>Status Guru</th>
+        </tr>
+      </thead>
+      <tbody id="print-uploads-table-body">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+
+    <div class="print-footer">
+      <p>Laporan ini dibuat otomatis oleh sistem pembelajaran digital FinKita pada <span class="print-current-date">30 Mei 2026</span>.</p>
+      <div class="signature-box">
+        <p>Wali Kelas 3-A</p>
+        <br><br><br>
+        <strong>Bu Kartini, S.Pd.</strong><br>
+        NIP. 19850412 201001 2 015
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
